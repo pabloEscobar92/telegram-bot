@@ -18,14 +18,14 @@ def get_prices(aliases):
     return prices
 
 
-def save_prices(prices, data_file):
+def save_prices(prices, data_file, timestamp=None):
     data_file.parent.mkdir(parents=True, exist_ok=True)
     if data_file.exists():
         with data_file.open('r', encoding='utf-8') as file:
             data = json.load(file)
     else:
         data = {}
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = timestamp or datetime.now(timezone.utc).isoformat()
     data[timestamp] = prices
     temp_file = data_file.with_suffix('.tmp')
     with temp_file.open('w', encoding='utf-8') as file:
@@ -34,8 +34,25 @@ def save_prices(prices, data_file):
     return timestamp
 
 
-def update(aliases, data_file):
+def check_alerts(prices, alerts):
+    return {
+        alias: {
+            'alert': 'PRICE_BELOW_THRESHOLD',
+            'threshold': threshold,
+            'price': prices[alias],
+        }
+        for alias, threshold in alerts.items()
+        if threshold is not None and prices.get(alias) is not None
+        and prices[alias] < threshold
+    }
+
+
+def update(aliases, data_file, alerts, alerts_file):
     prices = get_prices(aliases)
     timestamp = save_prices(prices, data_file)
+    triggered = check_alerts(prices, alerts)
+    if triggered:
+        save_prices(triggered, alerts_file, timestamp)
+        print(f'[{timestamp}] ALERTAS: {triggered}')
     print(f'[{timestamp}] {prices}')
     return prices
