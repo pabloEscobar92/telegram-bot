@@ -15,6 +15,8 @@ Configura ALERTS en config.py por alias; None desactiva la alerta. Se registra c
 ## Telegram
 Crea un bot con @BotFather, abre su chat y pulsa Iniciar. Envía un mensaje al bot y consulta getUpdates de la API para obtener message.chat.id. No compartas el token.
 
+Puedes definir `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` como cadenas en un archivo local `config_example.py` junto a `config.py`. Al arrancar, el bot carga esos valores en el entorno del proceso. Las variables ya definidas en el entorno tienen prioridad.
+
 Linux/macOS:
 ```bash
 export TELEGRAM_BOT_TOKEN='TU_TOKEN'

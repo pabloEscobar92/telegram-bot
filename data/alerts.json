@@ -1,1 +1,16 @@
-{}
+{
+    "2026-12-08T12:10:14.638440+00:00": {
+        "BTC": {
+            "alert": "PRICE_BELOW_THRESHOLD",
+            "threshold": 50000,
+            "price": 44066.53125
+        }
+    },
+    "2026-12-08T12:11:14.380513+00:00": {
+        "BTC": {
+            "alert": "PRICE_BELOW_THRESHOLD",
+            "threshold": 50000,
+            "price": 44102.83984375
+        }
+    }
+}

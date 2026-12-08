@@ -1,0 +1,9 @@
+/config_example.py
+
+# Bytecode y cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
