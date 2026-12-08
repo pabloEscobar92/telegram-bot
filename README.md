@@ -11,3 +11,20 @@ Los errores de consulta se guardan como null. Ejecuta una sola instancia a la ve
 
 ## Alertas
 Configura ALERTS en config.py por alias; None desactiva la alerta. Se registra cada precio estrictamente inferior al umbral en data/alerts.json, con el mismo timestamp UTC de prices.json. Los umbrales usan la moneda original (oro y plata en USD). Los precios no disponibles no generan alertas.
+
+## Telegram
+Crea un bot con @BotFather, abre su chat y pulsa Iniciar. Envía un mensaje al bot y consulta getUpdates de la API para obtener message.chat.id. No compartas el token.
+
+Linux/macOS:
+```bash
+export TELEGRAM_BOT_TOKEN='TU_TOKEN'
+export TELEGRAM_CHAT_ID='TU_CHAT_ID'
+python main.py
+```
+PowerShell:
+```powershell
+$env:TELEGRAM_BOT_TOKEN='TU_TOKEN'
+$env:TELEGRAM_CHAT_ID='TU_CHAT_ID'
+python main.py
+```
+Desactiva TELEGRAM_ENABLED en config.py si no quieres notificaciones. Se envía un mensaje por activo y consulta bajo el umbral. Los errores de envío no eliminan las alertas guardadas; no hay reintentos automáticos.

@@ -47,12 +47,14 @@ def check_alerts(prices, alerts):
     }
 
 
-def update(aliases, data_file, alerts, alerts_file):
+def update(aliases, data_file, alerts, alerts_file, on_alert=None):
     prices = get_prices(aliases)
     timestamp = save_prices(prices, data_file)
     triggered = check_alerts(prices, alerts)
     if triggered:
         save_prices(triggered, alerts_file, timestamp)
         print(f'[{timestamp}] ALERTAS: {triggered}')
+        if on_alert is not None:
+            on_alert(triggered, timestamp)
     print(f'[{timestamp}] {prices}')
     return prices

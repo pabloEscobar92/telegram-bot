@@ -13,3 +13,9 @@ ALERTS = {
     'SXR8': None,
 }
 ALERTS_FILE = DATA_FILE.with_name('alerts.json')
+
+# Credenciales desde variables de entorno (no guardar secretos en Git).
+import os
+TELEGRAM_ENABLED = True
+TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
+TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID', '')
