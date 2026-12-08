@@ -25,7 +25,7 @@ def save_prices(prices, data_file, timestamp=None):
             data = json.load(file)
     else:
         data = {}
-    timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+    
     data[timestamp] = prices
     temp_file = data_file.with_suffix('.tmp')
     with temp_file.open('w', encoding='utf-8') as file:
@@ -49,7 +49,8 @@ def check_alerts(prices, alerts):
 
 def update(aliases, data_file, alerts, alerts_file, on_alert=None):
     prices = get_prices(aliases)
-    timestamp = save_prices(prices, data_file)
+    timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+    #save_prices(prices, data_file, timestamp)
     triggered = check_alerts(prices, alerts)
     if triggered:
         save_prices(triggered, alerts_file, timestamp)
