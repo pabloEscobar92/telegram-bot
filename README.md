@@ -4,10 +4,16 @@ Instalación: `pip install -r requirements.txt`
 
 Ejecución: `python main.py`
 
-Configura FREQUENCY (segundos) y ALIASES en config.py. Detén el proceso con Ctrl+C.
+Configura `ALIASES` en `config.py`. Cada ejecución realiza una consulta y termina.
 El histórico se guarda en data/prices.json con timestamps UTC de recogida.
 ORO y PLATA son futuros en USD por onza troy; los demás activos cotizan en EUR.
 Los errores de consulta se guardan como null. Ejecuta una sola instancia a la vez.
+
+## GitHub Actions
+
+El flujo **Market Tracker** se programa cada cinco minutos en la rama predeterminada. También puedes lanzarlo manualmente desde **Actions → Market Tracker → Run workflow**.
+
+Para recibir alertas en Telegram, añade `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` como secretos del repositorio en **Settings → Secrets and variables → Actions**. Los JSON actualizados se pueden descargar desde el artefacto `market-data` de cada ejecución. Cada ejecución parte de los archivos de la rama y conserva sus resultados por separado.
 
 ## Alertas
 Configura ALERTS en config.py por alias; None desactiva la alerta. Se registra cada precio estrictamente inferior al umbral en data/alerts.json, con el mismo timestamp UTC de prices.json. Los umbrales usan la moneda original (oro y plata en USD). Los precios no disponibles no generan alertas.

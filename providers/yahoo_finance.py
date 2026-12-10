@@ -49,7 +49,7 @@ def check_alerts(prices, alerts):
 
 def update(aliases, data_file, alerts, alerts_file, on_alert=None):
     prices = get_prices(aliases)
-    timestamp = timestamp or datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(timezone.utc).isoformat()
     #save_prices(prices, data_file, timestamp)
     triggered = check_alerts(prices, alerts)
     if triggered:
